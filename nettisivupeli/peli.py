@@ -1,5 +1,5 @@
-from pelaaja import Pelaaja
-from huoneet import Huone
+from nettisivupeli.pelaaja import Pelaaja
+from nettisivupeli.huoneet import Huone
 import json
 
 # Tallennusfunktio
