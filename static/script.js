@@ -12,7 +12,7 @@ async function kirjautuminen(tehty) {
 
     //Muuttaa pelinäkymän kuvan
     document.querySelector("#pelinakyma").src =
-    "kuvat/metsanreuna.jpg";
+    "https://via.placeholder.com/800x480";
     
     //Lisää tekstin ohjeteksti-kohtaan
     document.querySelector("#ohjeteksti").innerHTML =
@@ -41,7 +41,7 @@ async function tilanne() {
     const response = await fetch("/status"); //Haetaan Flaskilta status
     if (!response.ok) throw new Error("Virheellinen syöte!"); //Virheenkäsittelyä
     const tila = await response.json(); //Muuttaa vastauksen json-muotoon
-    return tila //Palauttaa json-muotoisen statuksen
+    return tila; //Palauttaa json-muotoisen statuksen
   } catch (error) { //Virheenkäsittelyn jatkoa
     console.log(error.message);
   }
@@ -49,7 +49,7 @@ async function tilanne() {
 
 async function metsa() {
     document.querySelector("#pelinakyma").src =
-    "kuvat/metsa.jpg";
+    "https://via.placeholder.com/800x480";
     
     document.querySelector("#ohjeteksti").innerHTML =
     `<p>Olet metsässä. Mitä haluat tehdä ${nimi.value}?</p>`;
@@ -73,20 +73,19 @@ async function tallenna() {
 
 async function voitto() {
     document.querySelector("#pelinakyma").src =
-    "kuvat/voitto.jpg";
-    document.querySelector("#viesti").innerHTML =
-    `Onneksi olkoon ${nimi.value}! Voitit pelin!`
+    "https://via.placeholder.com/800x480";
+    document.querySelector("#ohjeteksti").innerHTML =
+    `<p>Onneksi olkoon ${nimi.value}! Voitit pelin!</p>`;
     document.querySelector("#toiminnot").innerHTML = "";
 
 }
 
 async function havio() {
     document.querySelector("#pelinakyma").src =
-    "kuvat/havio.jpg";
-    document.querySelector("#viesti").innerHTML =
-    `Voi ei ${nimi.value}! Karhu söi sinut!`
-    document.querySelector("#toiminnot").innerHTML = "";
-  
+    "https://via.placeholder.com/800x480";
+    document.querySelector("#ohjeteksti").innerHTML =
+    `<p>Voi ei ${nimi.value}! Karhu söi sinut!</p>`;
+    document.querySelector("#toiminnot").innerHTML = ""; 
 }
 
 // Nimen ja iän haku HTML-lomakkeesta,, EventListener ja funktion kutsu
