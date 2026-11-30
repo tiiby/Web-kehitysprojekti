@@ -35,18 +35,6 @@ async function kirjautuminen(tehty) {
   }
 }
 
-// Statuksen haku
-async function tilanne() {
-  try {
-    const response = await fetch("/status"); //Haetaan Flaskilta status
-    if (!response.ok) throw new Error("Virheellinen syöte!"); //Virheenkäsittelyä
-    const tila = await response.json(); //Muuttaa vastauksen json-muotoon
-    return tila; //Palauttaa json-muotoisen statuksen
-  } catch (error) { //Virheenkäsittelyn jatkoa
-    console.log(error.message);
-  }
-  }
-
 //Metsänäkymä ja sen valinnat
 async function metsa() { 
     document.querySelector("#pelinakyma").src =
