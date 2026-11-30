@@ -1,8 +1,11 @@
-from flask import Flask, Response
+from flask import Flask, request
+import json
 
-import os
+app = Flask(__name__, static_folder=".", static_url_path="")
 
-app = Flask(__name__)
+tallennustiedosto = "save.json"
+
+
 
 
 if __name__ == '__main__':
