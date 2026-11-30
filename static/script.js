@@ -47,7 +47,8 @@ async function tilanne() {
   }
   }
 
-async function metsa() {
+//Metsänäkymä ja sen valinnat
+async function metsa() { 
     document.querySelector("#pelinakyma").src =
     "https://via.placeholder.com/800x480";
     
