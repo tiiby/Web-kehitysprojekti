@@ -1,3 +1,5 @@
+"use strict";
+
 // Kirjautumisen jälkeen iän tarkistus
 async function kirjautuminen(tehty) {
   tehty.preventDefault(); // Selaimen oletustoiminnon estäminen
@@ -20,6 +22,7 @@ async function kirjautuminen(tehty) {
     document.querySelector("#toiminnot").innerHTML =
     `<button id="metsa" class="valintanappi">Mene metsään</button>
     <button id="tallenna" class="valintanappi">Tallenna</button>`;
+    
     const metsanappi = document.querySelector("#metsa");
     metsanappi.addEventListener("click", metsa);
     const tallennanappi = document.querySelector("#tallenna");
@@ -45,7 +48,23 @@ async function tilanne() {
   }
 
 async function metsa() {
+    document.querySelector("#pelinakyma").src =
+    "kuvat/metsa.jpg";
+    
+    document.querySelector("#ohjeteksti").innerHTML =
+    `<p>Olet metsässä. Mitä haluat tehdä ${nimi.value}?</p>`;
+    
+    document.querySelector("#toiminnot").innerHTML =
+    `<button id="meneSyvemmalle" class="valintanappi">Mene syvemmälle metsään</button>
+    <button id= "keraaRoskia" class="valintanappi">Kerää roskia</button>
+    <button id="tallenna" class="valintanappi">Tallenna</button>`;
 
+    const syvemmalle = document.querySelector("#meneSyvemmalle");
+    syvemmalle.addEventListener("click", havio);
+    const tallennanappi = document.querySelector("#tallenna");
+    tallennanappi.addEventListener("click", tallenna);
+    const roskankerays = document.querySelector("#keraaRoskia");
+    roskankerays.addEventListener("click", voitto);
 }
 
 async function tallenna() {
