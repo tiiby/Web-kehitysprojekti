@@ -37,6 +37,8 @@ form {
 
 #kuvitus {
     padding: 2rem;
+    justify-content: center;
+    display: flex;
 }
 
 #ohjeteksti {

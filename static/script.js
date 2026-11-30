@@ -53,10 +53,20 @@ async function tallenna() {
 }
 
 async function voitto() {
-  
+    document.querySelector("#pelinakyma").src =
+    "kuvat/voitto.jpg";
+    document.querySelector("#viesti").innerHTML =
+    `Onneksi olkoon ${nimi.value}! Voitit pelin!`
+    document.querySelector("#toiminnot").innerHTML = "";
+
 }
 
 async function havio() {
+    document.querySelector("#pelinakyma").src =
+    "kuvat/havio.jpg";
+    document.querySelector("#viesti").innerHTML =
+    `Voi ei ${nimi.value}! Karhu söi sinut!`
+    document.querySelector("#toiminnot").innerHTML = "";
   
 }
 
