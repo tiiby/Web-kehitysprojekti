@@ -1,14 +1,15 @@
-from flask import Flask, request
-import json
+from flask import Flask, send_from_directory, jsonify, request
 import os
+import json
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+app = Flask(__name__)
 
-tallennustiedosto = "save.json"
+@app.route('/static/<path:filename>')
+def serve_static(filename):
+    return send_from_directory('static', filename)
 
 @app.route('/login')
 def login():
-    arg = request.args
     try: 
         kansio = os.path.dirname(__file__)
         polku = os.path.join(kansio, tallennustiedosto)
@@ -20,20 +21,15 @@ def login():
 
 @app.route('/metsa')
 def metsa():
-    arg = request.args
     
 
 @app.route('/voitto')
 def voitto():
-    arg = request.args
+
 
 
 @app.route('/havio')
 def havio():
-    arg = request.args
-
-    return response
-    
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=3000, use_reloader=True)
+    app.run(use_reloader=True, host='127.0.0.1', port=5000)
