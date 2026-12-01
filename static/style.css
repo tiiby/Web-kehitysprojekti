@@ -9,14 +9,29 @@ html {
 
 body {
     margin: 0;
+    background-color: rgb(170, 193, 120);
 }
 
 header {
     padding: 1rem;
     text-align: center;
+    color: rgb(54, 111, 54);
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
+
+header h1 {
+    animation: otsikko 3s ease-in-out infinite;
+}
+
+@keyframes otsikko {
+    from { transform: scale(1.5); }
+    to { transform: scale(2); }
+}
+
 form {
     padding: 1rem;
+    border: 6rem;
+    background-color: rgb(210, 232, 149);
 }
 
 #kirjautuminen {
@@ -52,4 +67,9 @@ form {
     padding: 2rem;
     gap: 2rem;
 }
+
+#pelinakyma {
+    border: 1rem solid rgb(210, 232, 149);
+}
+
 
