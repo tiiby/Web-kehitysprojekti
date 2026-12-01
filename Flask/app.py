@@ -1,16 +1,38 @@
 from flask import Flask, request
 import json
-
-<<<<<<< HEAD
 import os
 
 app = Flask(__name__, static_folder=".", static_url_path="")
 
 tallennustiedosto = "save.json"
 
+#@app.route('/')
+@app.route('/login')
+def login():
+    arg = request.args
+    try: 
+        kansio = os.path.dirname(__file__)
+        polku = os.path.join(kansio, tallennustiedosto)
+        with open(polku, "r", encoding="utf-8") as tiedosto:
+            data = json.load(tiedosto)
+    except FileNotFoundError:
+        data = {}
+    return data
 
+@app.route('/metsa')
+def metsa():
+    arg = request.args
 
+@app.route('/voitto')
+def voitto():
+    arg = request.args
+
+@app.route('/havio')
+def havio():
+    arg = request.args
+
+    return response
+    
 
 if __name__ == '__main__':
-    app.run(use_reloader=True, host='127.0.0.1', port=3000)
->>>>>>> b75b4edf78a553b2ea14a196a98f3c4e8c60236a
+    app.run(host='127.0.0.1', port=3000, use_reloader=True)
