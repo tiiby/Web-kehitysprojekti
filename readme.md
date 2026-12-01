@@ -33,5 +33,12 @@ Pelin taide on tehty käsin.
 
 ## Lyhyt kuvaus työnjaosta
 
+Tiia Byman:
+
+Tiia Kanerva:
+
+Mia Liimatta:
+
+Fanny Tervala:
 
 
