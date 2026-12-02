@@ -83,5 +83,3 @@ let ika = document.querySelector("#ika");
 const form = document.querySelector("form");
 form.addEventListener("submit", kirjautuminen);
 
-
-//kerran viel jos vaik oisin oikees paikas täl kertaa idk crazy idea 
