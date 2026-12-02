@@ -84,4 +84,4 @@ const form = document.querySelector("form");
 form.addEventListener("submit", kirjautuminen);
 
 
-//tiian yrityskokeilu koska ei pysty enää tällast veli
+//kerran viel jos vaik oisin oikees paikas täl kertaa idk crazy idea 
