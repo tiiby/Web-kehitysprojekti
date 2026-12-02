@@ -82,3 +82,6 @@ let nimi = document.querySelector("#nimi");
 let ika = document.querySelector("#ika");
 const form = document.querySelector("form");
 form.addEventListener("submit", kirjautuminen);
+
+
+//tiian yrityskokeilu koska ei pysty enää tällast veli
