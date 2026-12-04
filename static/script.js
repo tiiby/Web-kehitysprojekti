@@ -24,7 +24,7 @@ async function kirjautuminen(tehty) {
   function paivitaNakyma(tila) {
     const pelinakyma = document.querySelector("#pelinakyma");
     const ohjeteksti = document.querySelector("#ohjeteksti");
-    const toiminnat = document.querySelector("#toiminnot");
+    const toiminnot = document.querySelector("#toiminnot");
     if (tila.tilanne === "metsanreuna") {
         pelinakyma.src = "https://via.placeholder.com/800x480";
         ohjeteksti.innerHTML = "<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>";
