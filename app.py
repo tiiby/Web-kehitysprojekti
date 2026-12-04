@@ -28,7 +28,7 @@ def keraaRoskat():
     return jsonify(pelitila)
 
 
-@app.route('/syvemmälle')
+@app.route('/syvemmalle')
 def havio():
     pelitila["tilanne"] = "havio"
     return jsonify(pelitila)
