@@ -1,0 +1,14 @@
+<<<<<<< HEAD
+blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+Werkzeug==3.1.9
+gunicorn
+requests
+=======
+Flask
+gunicorn
+>>>>>>> aba004ea58679868993531d0414d16ff4eb29861
