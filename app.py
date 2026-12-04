@@ -7,7 +7,6 @@ pelitila = {
     "tilanne": "metsanreuna"
 }
 
-# 
 # Tätä ei löytynyt materiaaleista, vaikka pakko olla tässä muodossa? kiintoisaa...
 @app.route('/')
 def index():
