@@ -1,4 +1,5 @@
-from flask import Flask, send_from_directory, jsonify
+from flask import Flask, send_from_directory, jsonify, request
+import json
 
 app = Flask(__name__)
 
@@ -38,8 +39,21 @@ def aloita_alusta():
     pelitila["tilanne"] = "metsanreuna"
     return jsonify(pelitila)
 
-@app.route('/tallenna')
+@app.route('/tallenna', methods=["POST"])
 def tallenna():
+    data = request.get_json()
+
+    nimi = data.nimi
+    ika = data.ika
+
+    pelaajan_data = {
+        "pelaajan_nimi": nimi,
+        "pelaajan_ika": ika,
+    }
+
+    with open("/static/save.json", "w") as tiedosto:
+        json.dump(pelaajan_data, tiedosto)
+
     pelitila["tilanne"] = "tallennettu"
     return jsonify(pelitila)
 

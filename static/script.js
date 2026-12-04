@@ -61,6 +61,18 @@ function paivitaNakyma(tila) {
         toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
         const aloitus = document.querySelector("#aloitaAlusta");
         aloitus.addEventListener("click", aloitaAlusta);
+    } else if (tila.tilanne === "tallennettu") {
+        pelinakyma.src = //etusivu
+        ohjeteksti.innerHTML = `<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>
+                                <p>Tallennettu!</p>`;
+        toiminnot.innerHTML =
+        `<button id="metsa" class="valintanappi">Mene metsään</button>
+        <button id="tallenna" class="valintanappi">Tallenna</button>`;
+        const metsanappi = document.querySelector("#metsa");
+        metsanappi.addEventListener("click", metsa);
+        /*const tallennanappi = document.querySelector("#tallenna");
+        tallennanappi.addEventListener("click", tallenna);*/
+
     }
 }
 
