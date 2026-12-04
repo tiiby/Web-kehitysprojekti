@@ -2,10 +2,12 @@ from flask import Flask, send_from_directory, jsonify
 
 app = Flask(__name__)
 
+# pelitilan alustaminen 
 pelitila = {
     "tilanne": "metsanreuna"
 }
 
+# 
 # Tätä ei löytynyt materiaaleista, vaikka pakko olla tässä muodossa? kiintoisaa...
 @app.route('/')
 def index():
