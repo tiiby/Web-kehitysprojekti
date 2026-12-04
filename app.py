@@ -6,9 +6,10 @@ pelitila = {
     "tilanne": "metsanreuna"
 }
 
-@app.route('/static/<path:filename>')
-def serve_static(filename):
-    return send_from_directory('static', filename)
+# Tätä ei löytynyt materiaaleista, vaikka pakko olla tässä muodossa? kiintoisaa...
+@app.route('/')
+def index():
+    return send_from_directory('static', 'index.html')
 
 @app.route('/tilanne')
 def tilanne():
