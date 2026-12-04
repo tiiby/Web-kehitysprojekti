@@ -39,6 +39,4 @@ Tiia Kanerva:
 
 Mia Liimatta:
 
-Fanny Tervala:
-
-
+Fanny Tervala: 

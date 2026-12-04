@@ -1,83 +1,94 @@
 "use strict";
 
-// Kirjautumisen jälkeen iän tarkistus
 async function kirjautuminen(tehty) {
-  tehty.preventDefault(); // Selaimen oletustoiminnon estäminen
-  const pelaajanIka = parseInt(ika.value); // HTML-koodin palauttaman ikä-tiedon arvo muuttujaan
-  
-  if (pelaajanIka >= 12) { //Tarkistetaan ikä ja aloitetaan peli, jos yli tai tasan 12
-    //Muuttaa kirjautumispalkin tervehdykseksi
-    document.querySelector("#kirjautuminen").innerHTML =
-    `<p>Hei, ${nimi.value}! Tervetuloa pelaamaan!</p>`;
-
-    //Muuttaa pelinäkymän kuvan
-    document.querySelector("#pelinakyma").src =
-    "https://via.placeholder.com/800x480";
-    
-    //Lisää tekstin ohjeteksti-kohtaan
-    document.querySelector("#ohjeteksti").innerHTML =
-    "<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>";
-    
-    //Lisää valintanapit toiminnot-kohtaan
-    document.querySelector("#toiminnot").innerHTML =
-    `<button id="metsa" class="valintanappi">Mene metsään</button>
-    <button id="tallenna" class="valintanappi">Tallenna</button>`;
-    
-    const metsanappi = document.querySelector("#metsa");
-    metsanappi.addEventListener("click", metsa);
-    const tallennanappi = document.querySelector("#tallenna");
-    tallennanappi.addEventListener("click", tallenna);
-  
-  } else { //Jos pelaaja on alle 12, lisää tekstin kirjautumispalkkiin ja peli ei etene mihinkään
-    document.querySelector("#kirjautuminen").innerHTML = 
-    `<p>Olet liian nuori pelaamaan. :(</p>`;
-    return;
+  tehty.preventDefault();
+  const pelaajanIka = parseInt(ika.value);
+  if (pelaajanIka >= 12) { 
+      document.querySelector("#kirjautuminen").innerHTML =
+      `<p>Hei, ${nimi.value}! Tervetuloa pelaamaan!</p>`;
+      const tila = await tilanne();
+      paivitaNakyma(tila);
+  } else {
+      document.querySelector("#kirjautuminen").innerHTML = 
+      `<p>Olet liian nuori pelaamaan. :(</p>`;
+       return;
   }
 }
 
-//Metsänäkymä ja sen valinnat
-async function metsa() { 
-    document.querySelector("#pelinakyma").src =
-    "https://via.placeholder.com/800x480";
-    
-    document.querySelector("#ohjeteksti").innerHTML =
-    `<p>Olet metsässä. Mitä haluat tehdä ${nimi.value}?</p>`;
-    
-    document.querySelector("#toiminnot").innerHTML =
-    `<button id="meneSyvemmalle" class="valintanappi">Mene syvemmälle metsään</button>
-    <button id= "keraaRoskia" class="valintanappi">Kerää roskia</button>
-    <button id="tallenna" class="valintanappi">Tallenna</button>`;
-
-    const syvemmalle = document.querySelector("#meneSyvemmalle");
-    syvemmalle.addEventListener("click", havio);
-    const tallennanappi = document.querySelector("#tallenna");
-    tallennanappi.addEventListener("click", tallenna);
-    const roskankerays = document.querySelector("#keraaRoskia");
-    roskankerays.addEventListener("click", voitto);
+  async function tilanne() {
+    const response = await fetch("/tilanne");
+    const tila = await response.json();
+    return tila;
 }
 
-async function tallenna() {
+  function paivitaNakyma(tila) {
+    const pelinakyma = document.querySelector("#pelinakyma");
+    const ohjeteksti = document.querySelector("#ohjeteksti");
+    const toiminnat = document.querySelector("#toiminnot");
+    if (tila.tilanne === "metsanreuna") {
+        pelinakyma.src = "https://via.placeholder.com/800x480";
+        ohjeteksti.innerHTML = "<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>";
+        toiminnot.innerHTML = 
+        `<button id="metsa" class="valintanappi">Mene metsään</button>
+        <button id="tallenna" class="valintanappi">Tallenna</button>`;
+        const metsanappi = document.querySelector("#metsa");
+        metsanappi.addEventListener("click", metsa);
+        /*const tallennanappi = document.querySelector("#tallenna");
+        tallennanappi.addEventListerner("click", tallenna);*/
 
+    } else if (tila.tilanne === "metsa") {
+        pelinakyma.src = "https://via.placeholder.com/800x480";
+        ohjeteksti.innerHTML = `<p>Olet metsässä. Mitä haluat tehdä?</p>`;
+        toiminnot.innerHTML = 
+        `<button id="meneSyvemmalle" class="valintanappi">Mene syvemmälle metsään</button>
+        <button id="keraaRoskia" class="valintanappi">Kerää roskia</button>
+        <button id="tallenna" class="valintanappi">Tallenna</button>`;
+        const syvemmalle = document.querySelector("#meneSyvemmalle");
+        syvemmalle.addEventListener("click", havio);
+        /*const tallennanappi = document.querySelector("#tallenna");
+        tallennanappi.addEventListerner("click", tallenna);*/
+        const roskankerays = document.querySelector("#keraaRoskia");
+        roskankerays.addEventListerner("click", voitto);
+
+    } else if (tila.tilanne === "voitto") {
+        pelinakyma.src = "https://via.placeholder.com/800x480";
+        ohjeteksti.innerHTML = `<p>Onneksi olkoon! ${nimi.value}! Voitit pelin!</p>`;
+        toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
+        const aloitus = document.querySelector("#aloitaAlusta");
+        aloitus.addEventListener("click", kirjautuminen);
+    } else if (tila.tilanne === "havio") {
+        pelinakyma.src = "https://via.placeholder.com/800x480";
+        ohjeteksti.innerHTML = `<p>Voi ei! ${nimi.value}! Karhu söi sinut!</p>`;
+        toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
+        const aloitus = document.querySelector("#aloitaAlusta");
+        aloitus.addEventListener("click", aloitaAlusta);
+    }
+}
+
+async function metsa() {
+    const response = await fetch("/metsa");
+    const tila = await response.json();
+    paivitaNakyma(tila);
 }
 
 async function voitto() {
-    document.querySelector("#pelinakyma").src =
-    "https://via.placeholder.com/800x480";
-    document.querySelector("#ohjeteksti").innerHTML =
-    `<p>Onneksi olkoon ${nimi.value}! Voitit pelin!</p>`;
-    document.querySelector("#toiminnot").innerHTML = "";
-
+    const response = await fetch("/keraa_roskat");
+    const tila = await response.json();
+    paivitaNakyma(tila); 
 }
 
 async function havio() {
-    document.querySelector("#pelinakyma").src =
-    "https://via.placeholder.com/800x480";
-    document.querySelector("#ohjeteksti").innerHTML =
-    `<p>Voi ei ${nimi.value}! Karhu söi sinut!</p>`;
-    document.querySelector("#toiminnot").innerHTML = ""; 
+    const response = await fetch ("/syvemmalle");
+    const tila = await response.json();
+    paivitaNakyma(tila); 
 }
 
-// Nimen ja iän haku HTML-lomakkeesta,, EventListener ja funktion kutsu
+async function aloitaAlusta() {
+    const response = await fetch("/aloitus");
+    const tila = await response.json();
+    paivitaNakyma(tila);
+}
+
 let nimi = document.querySelector("#nimi");
 let ika = document.querySelector("#ika");
 const form = document.querySelector("form");
