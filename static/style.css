@@ -49,6 +49,11 @@ form {
     padding: 1rem;
 }
 
+.valintanappi:hover {
+    background-color: rgb(115, 190, 115);
+    color: white;
+}
+
 
 #kuvitus {
     padding: 2rem;
@@ -71,3 +76,4 @@ form {
 #pelinakyma {
     border: 1rem solid rgb(210, 232, 149);
 }
+
