@@ -24,7 +24,7 @@ function paivitaNakyma(tila) {
     const ohjeteksti = document.querySelector("#ohjeteksti");
     const toiminnot = document.querySelector("#toiminnot");
     if (tila.tilanne === "metsanreuna") {
-        pelinakyma.src = "https://via.placeholder.com/800x480";
+        pelinakyma.src = "/static/kuvat/metsassa.png";
         ohjeteksti.innerHTML = "<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>";
         toiminnot.innerHTML =
         `<button id="metsa" class="valintanappi">Mene metsään</button>
@@ -35,7 +35,7 @@ function paivitaNakyma(tila) {
         tallennanappi.addEventListener("click", tallenna);
 
     } else if (tila.tilanne === "metsa") {
-        pelinakyma.src = "https://via.placeholder.com/800x480";
+        pelinakyma.src = "/static/kuvat/metsassa.png";
         ohjeteksti.innerHTML = `<p>Olet metsässä. Mitä haluat tehdä ${nimi.value}?</p>`;
         toiminnot.innerHTML =
         `<button id="meneSyvemmalle" class="valintanappi">Mene syvemmälle metsään</button>
@@ -49,18 +49,30 @@ function paivitaNakyma(tila) {
         roskankerays.addEventListener("click", voitto);
 
     } else if (tila.tilanne === "voitto") {
-        pelinakyma.src = "https://via.placeholder.com/800x480";
+        pelinakyma.src = "/static/kuvat/roskat.png";
         ohjeteksti.innerHTML = `<p>Onneksi olkoon ${nimi.value}! Voitit pelin!</p>`;
         toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
         const aloitus = document.querySelector("#aloitaAlusta");
         aloitus.addEventListener("click", aloitaAlusta);
 
     } else if (tila.tilanne === "havio") {
-        pelinakyma.src = "https://via.placeholder.com/800x480";
+        pelinakyma.src = "/static/kuvat/karhu.png";
         ohjeteksti.innerHTML = `<p>Voi ei ${nimi.value}! Karhu söi sinut!</p>`;
         toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
         const aloitus = document.querySelector("#aloitaAlusta");
         aloitus.addEventListener("click", aloitaAlusta);
+    } else if (tila.tilanne === "tallennettu") {
+        pelinakyma.src = "/static/kuvat/aloitus.png";
+        ohjeteksti.innerHTML = `<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>
+                                <p>Tallennettu!</p>`;
+        toiminnot.innerHTML =
+        `<button id="metsa" class="valintanappi">Mene metsään</button>
+        <button id="tallenna" class="valintanappi">Tallenna</button>`;
+        const metsanappi = document.querySelector("#metsa");
+        metsanappi.addEventListener("click", metsa);
+        /*const tallennanappi = document.querySelector("#tallenna");
+        tallennanappi.addEventListener("click", tallenna);*/
+
     }
 }
 
