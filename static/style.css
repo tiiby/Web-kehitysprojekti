@@ -19,15 +19,6 @@ header {
     font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
-header h1 {
-    animation: otsikko 3s ease-in-out infinite;
-}
-
-@keyframes otsikko {
-    from { transform: scale(1.5); }
-    to { transform: scale(2); }
-}
-
 form {
     padding: 1rem;
     border: 6rem;
