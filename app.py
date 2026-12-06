@@ -39,22 +39,22 @@ def aloita_alusta():
     pelitila["tilanne"] = "metsanreuna"
     return jsonify(pelitila)
 
-@app.route('/tallenna', methods=["POST"])
+@app.route('/tallenna')
 def tallenna():
-    data = request.get_json()
+    args = request.args
 
-    nimi = data.nimi
-    ika = data.ika
+    nimi = args.get("nimi")
+    ika = args.get("ika")
+    print(pelitila)
 
     pelaajan_data = {
         "pelaajan_nimi": nimi,
         "pelaajan_ika": ika,
+        "pelitilanne": pelitila["tilanne"]
     }
-
-    with open("/static/save.json", "w") as tiedosto:
+    with open("static/save.json", "w") as tiedosto:
         json.dump(pelaajan_data, tiedosto)
 
-    pelitila["tilanne"] = "tallennettu"
     return jsonify(pelitila)
 
 

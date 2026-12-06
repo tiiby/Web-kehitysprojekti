@@ -31,8 +31,8 @@ function paivitaNakyma(tila) {
         <button id="tallenna" class="valintanappi">Tallenna</button>`;
         const metsanappi = document.querySelector("#metsa");
         metsanappi.addEventListener("click", metsa);
-        /*const tallennanappi = document.querySelector("#tallenna");
-        tallennanappi.addEventListener("click", tallenna);*/
+        const tallennanappi = document.querySelector("#tallenna");
+        tallennanappi.addEventListener("click", tallenna);
 
     } else if (tila.tilanne === "metsa") {
         pelinakyma.src = "/static/kuvat/metsassa.png";
@@ -43,8 +43,8 @@ function paivitaNakyma(tila) {
         <button id="tallenna" class="valintanappi">Tallenna</button>`;
         const syvemmalle = document.querySelector("#meneSyvemmalle");
         syvemmalle.addEventListener("click", havio);
-        /*const tallennanappi = document.querySelector("#tallenna");
-        tallennanappi.addEventListener("click", tallenna);*/
+        const tallennanappi = document.querySelector("#tallenna");
+        tallennanappi.addEventListener("click", tallenna);
         const roskankerays = document.querySelector("#keraaRoskia");
         roskankerays.addEventListener("click", voitto);
 
@@ -61,18 +61,6 @@ function paivitaNakyma(tila) {
         toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
         const aloitus = document.querySelector("#aloitaAlusta");
         aloitus.addEventListener("click", aloitaAlusta);
-    } else if (tila.tilanne === "tallennettu") {
-        pelinakyma.src = "/static/kuvat/aloitus.png";
-        ohjeteksti.innerHTML = `<p>Olet saapunut metsän reunaan. Kerää roskat, mutta varo karhua!</p>
-                                <p>Tallennettu!</p>`;
-        toiminnot.innerHTML =
-        `<button id="metsa" class="valintanappi">Mene metsään</button>
-        <button id="tallenna" class="valintanappi">Tallenna</button>`;
-        const metsanappi = document.querySelector("#metsa");
-        metsanappi.addEventListener("click", metsa);
-        /*const tallennanappi = document.querySelector("#tallenna");
-        tallennanappi.addEventListener("click", tallenna);*/
-
     }
 }
 
@@ -98,6 +86,17 @@ async function aloitaAlusta() {
     const response = await fetch("/aloitus");
     const tila = await response.json();
     paivitaNakyma(tila);
+}
+
+async function tallenna() {
+    const response = await fetch(`/tallenna?nimi=${nimi.value}&ika=${ika.value}`);
+    await response.json();
+
+    const ohjeteksti = document.querySelector("#ohjeteksti");
+    const tallteksti = document.createElement("p");
+    tallteksti.innerText = "Tallennettu!"
+
+    ohjeteksti.appendChild(tallteksti)
 }
 
 let nimi = document.querySelector("#nimi");
