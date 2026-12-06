@@ -38,4 +38,3 @@ Tiia Kanerva:
 Mia Liimatta:
 
 Fanny Tervala: Javascript, css-muokkausta (värit, otsikon fonttikoko), grafiikat.
- 
