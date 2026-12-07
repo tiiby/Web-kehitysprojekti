@@ -49,7 +49,7 @@ function paivitaNakyma(tila) {
         roskankerays.addEventListener("click", voitto);
 
     } else if (tila.tilanne === "voitto") {
-        pelinakyma.src = "/static/kuvat/roskat.png";
+        pelinakyma.src = "/static/kuvat/Roskat.png";
         ohjeteksti.innerHTML = `<p>Onneksi olkoon ${nimi.value}! Voitit pelin!</p>`;
         toiminnot.innerHTML = `<button id="aloitaAlusta" class="valintanappi">Aloita alusta</button>`;
         const aloitus = document.querySelector("#aloitaAlusta");
