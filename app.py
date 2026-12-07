@@ -3,7 +3,7 @@ import json
 
 app = Flask(__name__)
 
-# pelitilan alustaminen 
+# Pelitilan alustaminen 
 pelitila = {
     "tilanne": "metsanreuna"
 }
@@ -13,39 +13,42 @@ pelitila = {
 def index():
     return send_from_directory('static', 'index.html')
 
+# Lähettää aloitustilanteen JavaScriptille kirjautumisen ja iän tarkistuksen jälkeen
 @app.route('/tilanne')
 def tilanne():
     return jsonify(pelitila)
 
+# Pelin aloitus palautus
 @app.route('/metsa')
 def metsa():
     pelitila["tilanne"] = "metsa"
     return jsonify(pelitila)
     
-
+# Voittotilanteen palautus
 @app.route('/keraa_roskat')
 def keraaRoskat():
     pelitila["tilanne"] = "voitto"
     return jsonify(pelitila)
 
-
+# Häviötilanteen palautus
 @app.route('/syvemmalle')
 def havio():
     pelitila["tilanne"] = "havio"
     return jsonify(pelitila)
 
+# Voiton tai häviön jälkeen voidaan aloittaa peli alusta
 @app.route('/aloitus')
 def aloita_alusta():
     pelitila["tilanne"] = "metsanreuna"
     return jsonify(pelitila)
 
+# Pelaajan nimen, iän ja pelitilanteen tallennus JSON-tiedostoon
 @app.route('/tallenna')
 def tallenna():
     args = request.args
 
     nimi = args.get("nimi")
     ika = args.get("ika")
-    print(pelitila)
 
     pelaajan_data = {
         "pelaajan_nimi": nimi,

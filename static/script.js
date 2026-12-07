@@ -1,5 +1,6 @@
 "use strict";
 
+// Kirjautumisfunktio, joka tarkistaa pelaajan iän ja joko päästää pelaamaan tai kertoo, että olet liian nuori
 async function kirjautuminen(tehty) {
     tehty.preventDefault();
     const pelaajanIka = parseInt(ika.value);
@@ -13,12 +14,14 @@ async function kirjautuminen(tehty) {
     }
 }
 
+// Hakee alkutilanteen backendistä
 async function tilanne() {
     const response = await fetch("/tilanne");
     const tila =  await response.json();
     return tila;
 }
 
+// Funktio, joka päivittää näkymää, tekstejä ja toimintonappeja riippuen pelitilanteesta
 function paivitaNakyma(tila) {
     const pelinakyma = document.querySelector("#pelinakyma");
     const ohjeteksti = document.querySelector("#ohjeteksti");
@@ -64,30 +67,35 @@ function paivitaNakyma(tila) {
     }
 }
 
+// Hakee backendistä pelintilan ja kutsuu paivitaNakyma-funktiota
 async function metsa() {
     const response = await fetch("/metsa");
     const tila = await response.json();
     paivitaNakyma(tila);
 }
 
+// Hakee backendistä pelintilan ja kutsuu paivitaNakyma-funktiota
 async function voitto() {
     const response = await fetch("/keraa_roskat");
     const tila = await response.json();
     paivitaNakyma(tila);
 }
 
+// Hakee backendistä pelintilan ja kutsuu paivitaNakyma-funktiota
 async function havio() {
     const response = await fetch("/syvemmalle");
     const tila = await response.json();
     paivitaNakyma(tila);    
 }
 
+// Hakee backendistä pelintilan ja kutsuu paivitaNakyma-funktiota
 async function aloitaAlusta() {
     const response = await fetch("/aloitus");
     const tila = await response.json();
     paivitaNakyma(tila);
 }
 
+// Lähettää backendiin tallennettavat tiedot
 async function tallenna() {
     const response = await fetch(`/tallenna?nimi=${nimi.value}&ika=${ika.value}`);
     await response.json();
@@ -99,6 +107,7 @@ async function tallenna() {
     ohjeteksti.appendChild(tallteksti)
 }
 
+// Pääohjelma, jolla peli aloitetaan kirjautumisella
 let nimi = document.querySelector("#nimi");
 let ika = document.querySelector("#ika");
 const form = document.querySelector("form");
