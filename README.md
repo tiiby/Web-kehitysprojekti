@@ -21,16 +21,19 @@ Fanny Tervala
 ## Käytetyt teknologiat 
 
 Pelissä on käytetty HTML, CSS, JavaScript, Python, Flask sekä JSON -teknologioita. 
-Pelin taide on tehty käsin.  
+Pelin taide on tehty käsin tietokonesovelluksella.  
 
 
 ## Ohjeet sovelluksen käynnistämiseen 
 
- 
+ Peli kysyy pelaajan nimeä ja ikää, ja jos ikä on 12 tai yli, pelaaja pääsee aloittamaan pelin. 
 
  
 ## Lyhyt kuvaus työnjaosta 
 
- 
-
+Tiia Byman alusti JavaScriptin, CSS:n, Flaskin ja teki HTML:n. 
+Tiia B, Tiia K ja Fanny tekivät JavaScriptiä. 
+Tiia B, Tiia K ja Mia tekivät Flask backendiä.
+Fanny ja Mia teki CSS:ää ja pelin taiteet. 
+Tiia K huolehti renderistä ja readme -tiedostosta.
  
